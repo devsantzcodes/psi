@@ -367,8 +367,11 @@ body.dark-mode .tag-chip:hover {
   background-color: #4a5568;
 }
 
-body.dark-mode .history-tag {
-  background-color: rgba(43, 108, 255, 0.1);
+body.dark-mode .tag-chip.active {
+  /* Garante que a tag ativa se destaque no modo escuro */
+  background-color: #2b6cff;
+  color: #fff;
+  border-color: #2b6cff;
 }
 
 /* ===== RODAPÉ ===== */
