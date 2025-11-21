@@ -259,6 +259,28 @@ body {
   margin-bottom: 16px;
 }
 
+/* Botão para limpar o histórico */
+.clear-history-btn {
+  background-color: transparent;
+  border: 1px solid #e53e3e; /* Cor vermelha para indicar perigo */
+  color: #e53e3e;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 20px; /* Cantos arredondados como as tags */
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  margin-left: 1rem; /* Espaçamento em relação ao título */
+  vertical-align: middle; /* Alinha verticalmente com o texto do título */
+}
+
+.clear-history-btn:hover {
+  background-color: #e53e3e;
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
 .history-card {
   /* Estilo do card de histórico (quando vazio) */
   text-align: center;
@@ -372,6 +394,17 @@ body.dark-mode .tag-chip.active {
   background-color: #2b6cff;
   color: #fff;
   border-color: #2b6cff;
+}
+
+body.dark-mode .clear-history-btn {
+  border-color: #fc8181; /* Vermelho mais claro para contraste */
+  color: #fc8181;
+}
+
+body.dark-mode .clear-history-btn:hover {
+  background-color: #e53e3e;
+  color: #fff;
+  border-color: #e53e3e;
 }
 
 /* ===== RODAPÉ ===== */

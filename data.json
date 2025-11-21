@@ -34,8 +34,12 @@
     "saveButton": "Salvar Registro",
     "historySectionTitle": "Histórico de Registros",
     "historyEmptyMessage": "Nenhum registro ainda. Comece registrando como você se sente hoje.",
+    "clearHistoryButtonText": "Limpar Histórico",
+    "clearHistoryButtonTooltip": "Apagar todos os registros permanentemente",
     "alertMessages": {
-      "noMoodSelected": "Por favor, selecione um humor antes de salvar."
+      "noMoodSelected": "Por favor, selecione um humor antes de salvar.",
+      "confirmClearHistory": "Tem certeza que deseja apagar todo o seu histórico local? Esta ação não pode ser desfeita. Seu histórico continuará salvo e acessível pelo seu psicólogo.",
+      "historyCleared": "Histórico apagado com sucesso."
     }
   }
 }

@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
   let campoNota = document.querySelector("#note");
   let botaoSalvar = document.querySelector("#save-button");
   let containerHistorico = document.querySelector("#history-container");
+  let botaoLimparHistorico; // Será criado dinamicamente
   let botaoAlternarTema = document.querySelector("#theme-toggle");
 
   // --- FUNÇÕES DE RENDERIZAÇÃO ---
@@ -31,6 +32,17 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelector("#history-section-title").textContent =
       textos.historySectionTitle;
     campoNota.placeholder = textos.notePlaceholder || "";
+  }
+  // Adiciona o botão de limpar histórico dinamicamente
+  function criarBotaoLimparHistorico() {
+    document
+      .querySelector("#history-section-title")
+      .insertAdjacentHTML(
+        "afterend",
+        `<button id="clear-history-button" class="clear-history-btn" title="${
+          textosUI.clearHistoryButtonTooltip || "Apagar todos os registros"
+        }">${textosUI.clearHistoryButtonText || "Limpar Histórico"}</button>`
+      );
   }
 
   // Cria os botões de humor
@@ -224,6 +236,16 @@ document.addEventListener("DOMContentLoaded", function () {
       .forEach((checkbox) => (checkbox.checked = false));
   }
 
+  function limparHistorico() {
+    // Pede confirmação antes de apagar
+    const confirmacao = confirm(textosUI.alertMessages.confirmClearHistory);
+    if (confirmacao) {
+      localStorage.removeItem("journalEntries");
+      renderizarHistorico([]); // Atualiza a tela para mostrar que o histórico está vazio
+      alert(textosUI.alertMessages.historyCleared);
+    }
+  }
+
   // --- INICIALIZAÇÃO ---
 
   // Função principal que inicia o aplicativo
@@ -238,6 +260,7 @@ document.addEventListener("DOMContentLoaded", function () {
       // Popula a UI e cria os elementos dinâmicos
       popularTextosUI(data.ui);
       criarHumores(data.humores);
+      criarBotaoLimparHistorico();
       criarTags(data.tags);
 
       // Carrega o histórico salvo
@@ -249,9 +272,13 @@ document.addEventListener("DOMContentLoaded", function () {
       let temaSalvo = localStorage.getItem("theme") || "light";
       aplicarTema(temaSalvo);
 
+      // Seleciona o botão de limpar após criá-lo
+      botaoLimparHistorico = document.querySelector("#clear-history-button");
+
       // Adiciona os eventos de clique
       botaoAlternarTema.addEventListener("click", alternarTema);
       botaoSalvar.addEventListener("click", salvarRegistro);
+      botaoLimparHistorico.addEventListener("click", limparHistorico);
     } catch (error) {
       console.error("Erro na inicialização:", error);
       document.body.innerHTML =
