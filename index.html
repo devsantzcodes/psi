@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diário Emocional</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="topbar">
+      <div class="container">
+        <button id="theme-toggle" class="theme-btn" title="Alternar tema">
+          🌙
+        </button>
+        <h1 id="app-title"></h1>
+        <button id="logout-button" class="btn-ghost"></button>
+      </div>
+      <p id="app-subtitle" class="subtitle"></p>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <div class="card-section">
+          <h2 id="mood-section-title"></h2>
+          <p id="mood-section-hint" class="hint"></p>
+          <div class="mood-row" id="mood-container"></div>
+        </div>
+
+        <div class="card-section">
+          <label id="note-label" class="field-label" for="note"></label>
+          <textarea id="note" class="note"></textarea>
+        </div>
+
+        <div class="card-section">
+          <p id="tags-label" class="field-label"></p>
+          <div class="tags-row" id="tags-container"></div>
+        </div>
+
+        <button id="save-button" class="btn-save"></button>
+      </section>
+
+      <section class="history-section">
+        <h2 id="history-section-title"></h2>
+        <div class="card history-card" id="history-container"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+
+    <footer class="footer">
+      <p>
+        Lembre-se de ser gentil consigo mesmo. Se precisar conversar, ligue 188
+        (CVV).
+      </p>
+      <a href="https://www.cvv.org.br" target="_blank" rel="noopener noreferrer"
+        >Acesse o site do CVV</a
+      >
+    </footer>
+  </body>
+</html>

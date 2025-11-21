@@ -1,0 +1,41 @@
+{
+  "humores": [
+    { "emoji": "😁", "nivel": 5, "descricao": "Felicidade" },
+    { "emoji": "😢", "nivel": 2, "descricao": "Tristeza" },
+    { "emoji": "😟", "nivel": 2, "descricao": "Ansiedade" },
+    { "emoji": "🥱", "nivel": 2, "descricao": "Cansaço" },
+    { "emoji": "🤯", "nivel": 1, "descricao": "Estresse" },
+    { "emoji": "😠", "nivel": 1, "descricao": "Raiva" },
+    { "emoji": "😐", "nivel": 3, "descricao": "Neutro" },
+    { "emoji": "😌", "nivel": 4, "descricao": "Calmo" },
+    { "emoji": "😎", "nivel": 5, "descricao": "Motivado" },
+    { "emoji": "😩", "nivel": 1, "descricao": "Sobrecarregado" }
+  ],
+
+  "tags": [
+    "Sono ruim",
+    "Stress",
+    "Ansiedade",
+    "Trabalho",
+    "Família",
+    "Estudos",
+    "Saúde"
+  ],
+
+  "ui": {
+    "title": "Diário Emocional",
+    "subtitle": "Acompanhe seu bem-estar diário",
+    "logoutButton": "Sair",
+    "moodSectionTitle": "Como você está se sentindo hoje?",
+    "moodSectionHint": "Escolha seu humor",
+    "noteSectionLabel": "Adicione uma nota sobre o seu dia",
+    "notePlaceholder": "Escreva como foi o seu dia, seus pensamentos...",
+    "tagsSectionLabel": "Tags do dia",
+    "saveButton": "Salvar Registro",
+    "historySectionTitle": "Histórico de Registros",
+    "historyEmptyMessage": "Nenhum registro ainda. Comece registrando como você se sente hoje.",
+    "alertMessages": {
+      "noMoodSelected": "Por favor, selecione um humor antes de salvar."
+    }
+  }
+}

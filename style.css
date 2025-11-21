@@ -1,0 +1,399 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+body {
+  margin: 0;
+  background-color: #f8f9fa; /* Fundo mais suave */
+  color: #1a202c;
+  min-height: 100vh;
+  font-family: "Inter", sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* ===== LAYOUT GERAL ===== */
+.container {
+  width: calc(100% - 40px);
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+/* ===== CABEÇALHO ===== */
+.topbar {
+  padding: 24px 0;
+}
+
+.topbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar h1 {
+  flex-grow: 1; /* Faz o título ocupar o espaço central */
+  text-align: center;
+}
+
+.theme-btn {
+  background: none;
+  border: none;
+  color: #718096;
+  font-size: 22px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.theme-btn:hover {
+  transform: scale(1.1);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  border: 1px solid #e2e8f0;
+  color: #718096;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-ghost:hover {
+  background-color: #f7f8fa;
+  color: #2b6cff;
+  border-color: #ced4da;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07),
+    0 2px 4px -1px rgba(0, 0, 0, 0.04);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.subtitle {
+  text-align: center;
+  margin: 4px 0 0;
+  font-size: 16px;
+}
+
+/* ===== CARD PRINCIPAL DE ENTRADA ===== */
+.card {
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07),
+    0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e9ecef; /* Borda sutil */
+}
+
+.card-section {
+  margin-bottom: 32px;
+}
+.card-section:last-child {
+  /* Remove margem do último card-section */
+  margin-bottom: 0;
+}
+
+/* Títulos e dicas dentro do card */
+.card h2 {
+  /* Título principal dentro do card */
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.hint {
+  margin: 4px 0 24px;
+  color: #718096;
+  font-size: 15px;
+}
+
+/* ===== BOTÕES DE HUMOR (SELEÇÃO) ===== */
+.mood-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mood-btn {
+  flex: 1;
+  min-width: 80px;
+  padding: 16px 8px;
+  border: 1px solid #e2e8f0; /* Borda sutil para definição */
+  border-radius: 14px;
+  background: #f7f8fa;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mood-btn input {
+  display: none;
+}
+
+.emoji {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.mood-text {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #718096;
+  text-align: center;
+  font-weight: 500;
+}
+
+.mood-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* O JS adicionará a classe 'active' ao label */
+.mood-btn.active {
+  border: 2px solid #2b6cff;
+  background-color: #eef2ff;
+}
+
+.mood-btn.active .mood-text {
+  color: #2b6cff;
+  font-weight: 600;
+}
+
+/* ===== CAMPO DE TEXTO (NOTA) ===== */
+.field-label {
+  display: block;
+  font-size: 15px;
+  color: #718096;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.note {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 120px;
+  padding: 15px;
+  resize: vertical;
+  font-size: 15px;
+  font-family: "Inter", sans-serif;
+  background-color: #fff;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+}
+
+.note:focus {
+  outline: none;
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 0.2rem rgba(43, 108, 255, 0.25);
+}
+
+/* ===== TAGS ===== */
+.tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tag-chip {
+  /* Estilo de cada chip de tag */
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  background-color: #f7f8fa;
+  color: #718096;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tag-chip:hover {
+  /* Efeito ao passar o mouse na tag */
+  background-color: #e9ecef;
+  border-color: #ced4da;
+}
+
+.tag-chip.active {
+  /* Estilo quando a tag está ativa (selecionada) */
+  background-color: #2b6cff;
+  color: #fff;
+  border-color: #2b6cff;
+}
+
+/* ===== BOTÃO SALVAR ===== */
+.btn-save {
+  width: 100%;
+  padding: 16px;
+  margin-top: 32px;
+  background-color: #2b6cff;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-save:hover {
+  /* Efeito ao passar o mouse no botão salvar */
+  background-color: #1a58d8; /* Um tom mais escuro de azul */
+}
+
+/* ===== HISTÓRICO ===== */
+.history-section {
+  margin-top: 48px;
+  margin-bottom: 48px;
+}
+
+.history-section h2 {
+  /* Título da seção de histórico */
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.history-card {
+  /* Estilo do card de histórico (quando vazio) */
+  text-align: center;
+  color: #718096;
+  padding: 32px; /* Garante o padding mesmo quando não é um card */
+}
+
+.history-entry-card {
+  text-align: left;
+  margin-bottom: 16px;
+  padding: 24px;
+  border-left: 4px solid #2b6cff; /* Barra lateral para destaque */
+}
+
+.history-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.history-entry-mood {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.history-entry-date {
+  font-size: 14px;
+  color: #718096;
+}
+
+.history-entry-note {
+  margin: 0 0 16px;
+  color: #718096;
+  line-height: 1.6;
+}
+
+.history-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.history-tag {
+  background-color: #eef2ff;
+  color: #2b6cff;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ===== MODO ESCURO ===== */
+body.dark-mode {
+  background-color: #1a202c;
+  color: #f7fafc;
+}
+
+body.dark-mode .btn-ghost {
+  background-color: #2d3748;
+  border-color: #4a5568;
+  color: #f7fafc;
+}
+
+body.dark-mode .btn-ghost:hover {
+  background-color: #4a5568;
+}
+
+body.dark-mode .theme-btn {
+  color: #a0aec0;
+}
+
+body.dark-mode .subtitle,
+body.dark-mode .hint,
+body.dark-mode .mood-text,
+body.dark-mode .field-label,
+body.dark-mode .history-card,
+body.dark-mode .history-entry-date,
+body.dark-mode .history-entry-note,
+body.dark-mode .tag-chip {
+  color: #a0aec0;
+}
+
+body.dark-mode .card {
+  background-color: #2d3748;
+  border-color: #4a5568;
+}
+
+body.dark-mode .mood-btn,
+body.dark-mode .note,
+body.dark-mode .tag-chip {
+  background: #1a202c;
+  border: 1px solid #4a5568;
+}
+
+body.dark-mode .note {
+  color: #f7fafc;
+}
+
+body.dark-mode .note:focus {
+  box-shadow: 0 0 0 0.2rem rgba(43, 108, 255, 0.25);
+  border-color: #86b7fe;
+}
+
+body.dark-mode .tag-chip:hover {
+  background-color: #4a5568;
+}
+
+body.dark-mode .history-tag {
+  background-color: rgba(43, 108, 255, 0.1);
+}
+
+/* ===== RODAPÉ ===== */
+.footer {
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 14px;
+  color: #718096;
+}
+
+.footer p {
+  margin: 0 0 8px;
+}
+
+.footer a {
+  color: #718096;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+body.dark-mode .footer,
+body.dark-mode .footer a {
+  color: #a0aec0;
+}
